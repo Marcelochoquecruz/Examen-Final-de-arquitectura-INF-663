@@ -7,4 +7,5 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('productos/stock-alto', [ProductoController::class, 'stockAlto'])->name('productos.stock-alto');
 Route::resource('productos', ProductoController::class);

@@ -17,6 +17,15 @@ class ProductoController extends Controller
     }
 
     /**
+     * Display a listing of products with stock > 5.
+     */
+    public function stockAlto()
+    {
+        $productos = Producto::where('stock', '>', 5)->latest()->paginate(10);
+        return view('productos.index', compact('productos'));
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
     public function create()

@@ -111,9 +111,17 @@
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
                 <h4 class="mb-0"><i class="bi bi-list-ul"></i> Listado de Productos</h4>
-                <span class="badge bg-light text-dark">
-                    Total: {{ $productos->total() }}
-                </span>
+                <div>
+                    <a href="{{ route('productos.stock-alto') }}" class="btn btn-sm btn-success me-2">
+                        <i class="bi bi-graph-up-arrow"></i> Stock Alto
+                    </a>
+                    <a href="{{ route('productos.index') }}" class="btn btn-sm btn-outline-secondary me-2">
+                        <i class="bi bi-list"></i> Todos
+                    </a>
+                    <span class="badge bg-light text-dark">
+                        Total: {{ $productos->total() }}
+                    </span>
+                </div>
             </div>
             <div class="card-body">
                 @if(session('success'))
